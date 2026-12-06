@@ -5,7 +5,7 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions
 follow [Semantic Versioning](https://semver.org/). This file is generated at
 each release from the Conventional Commits: do not edit it by hand.
 
-## [0.1.0] - unreleased
+## [0.1.0] - 2026-12-06
 
 ### Added
 
@@ -17,3 +17,5 @@ each release from the Conventional Commits: do not edit it by hand.
 - Dashboard widgets: the satellite view of a zone with its rain, clouds and lightning, and a storm watch with a chart of the last 3 to 24 hours.
 - Cloud transport: the public EUMETView service of EUMETSAT, without account or key; data © EUMETSAT under the CC BY 4.0 licence.
 - English, French, German and Spanish everywhere: settings, devices, widgets, scenes and documentation.
+
+[0.1.0]: https://github.com/William-De71/gladys-meteosat/releases/tag/v0.1.0
