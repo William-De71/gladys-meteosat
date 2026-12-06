@@ -1,0 +1,285 @@
+{
+  "version": "0.1.0",
+  "internal_keys": {
+    "zones": "zones",
+    "language": "last_language"
+  },
+  "stored_zones": [
+    {
+      "id": "0a1b2c3d",
+      "name": "Maison",
+      "latitude": 48.8566,
+      "longitude": 2.3522,
+      "size": 500,
+      "house": "maison"
+    },
+    {
+      "id": "ffee0011",
+      "name": "Kinshasa",
+      "latitude": 2.3,
+      "longitude": 18,
+      "size": 2000,
+      "house": null
+    }
+  ],
+  "devices": {
+    "zone": {
+      "external_id": "ext:test-integration:zone:0a1b2c3d",
+      "should_poll": false,
+      "params": ["ZONE", "CENTER", "SIZE_KM"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:zone:0a1b2c3d:image",
+          "category": "camera",
+          "type": "image",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false
+        },
+        {
+          "external_id": "ext:test-integration:zone:0a1b2c3d:rain_rate",
+          "category": "precipitation-sensor",
+          "type": "decimal",
+          "unit": "millimeter-per-hour",
+          "min": 0,
+          "max": 200,
+          "read_only": true,
+          "has_feedback": false
+        },
+        {
+          "external_id": "ext:test-integration:zone:0a1b2c3d:cloud_cover",
+          "category": "unknown",
+          "type": "unknown",
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "read_only": true,
+          "has_feedback": false
+        },
+        {
+          "external_id": "ext:test-integration:zone:0a1b2c3d:lightning_flashes",
+          "category": "unknown",
+          "type": "unknown",
+          "min": 0,
+          "max": 20,
+          "read_only": true,
+          "has_feedback": false
+        },
+        {
+          "external_id": "ext:test-integration:zone:0a1b2c3d:lightning_distance",
+          "category": "distance-sensor",
+          "type": "decimal",
+          "unit": "km",
+          "min": 0,
+          "max": 200,
+          "read_only": true,
+          "has_feedback": false
+        }
+      ]
+    }
+  },
+  "manifest": {
+    "actions": ["add_zone", "edit_zone", "remove_zone", "list_zones", "test_connection"],
+    "action_fields": [
+      {
+        "key": "add_zone",
+        "fields": [
+          {
+            "key": "name",
+            "options": []
+          },
+          {
+            "key": "house",
+            "options": []
+          },
+          {
+            "key": "point",
+            "options": []
+          },
+          {
+            "key": "size",
+            "options": ["100", "250", "500", "1000", "2000"]
+          }
+        ]
+      },
+      {
+        "key": "edit_zone",
+        "fields": [
+          {
+            "key": "zone",
+            "options": []
+          },
+          {
+            "key": "name",
+            "options": []
+          },
+          {
+            "key": "house",
+            "options": []
+          },
+          {
+            "key": "point",
+            "options": []
+          },
+          {
+            "key": "size",
+            "options": ["keep", "100", "250", "500", "1000", "2000"]
+          }
+        ]
+      },
+      {
+        "key": "remove_zone",
+        "fields": [
+          {
+            "key": "zone",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "config_schema": [
+      {
+        "key": "intro",
+        "type": "section"
+      },
+      {
+        "key": "view",
+        "type": "select",
+        "options": ["geocolour", "truecolour", "infrared", "fog"]
+      },
+      {
+        "key": "overlay",
+        "type": "select",
+        "options": ["both", "rain", "lightning", "none"]
+      },
+      {
+        "key": "borders",
+        "type": "boolean"
+      },
+      {
+        "key": "lightning_radius",
+        "type": "select",
+        "options": ["10", "25", "50", "100", "200"]
+      },
+      {
+        "key": "language",
+        "type": "select",
+        "options": ["auto", "en", "fr", "de", "es"]
+      }
+    ],
+    "scene_triggers": [
+      {
+        "key": "lightning_nearby",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          }
+        ],
+        "variables": [
+          {
+            "key": "zone",
+            "type": "string"
+          },
+          {
+            "key": "distance_km",
+            "type": "number"
+          },
+          {
+            "key": "flashes",
+            "type": "number"
+          },
+          {
+            "key": "radius_km",
+            "type": "number"
+          },
+          {
+            "key": "time",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "storm_over",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          }
+        ],
+        "variables": [
+          {
+            "key": "zone",
+            "type": "string"
+          },
+          {
+            "key": "duration_minutes",
+            "type": "number"
+          },
+          {
+            "key": "closest_km",
+            "type": "number"
+          },
+          {
+            "key": "radius_km",
+            "type": "number"
+          },
+          {
+            "key": "last_lightning",
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "scene_actions": [
+      {
+        "key": "take_image",
+        "fields": ["device", "view", "overlay"],
+        "outputs": [
+          {
+            "key": "image_time",
+            "type": "string"
+          },
+          {
+            "key": "rain_rate",
+            "type": "number"
+          },
+          {
+            "key": "cloud_cover",
+            "type": "number"
+          },
+          {
+            "key": "lightning_flashes",
+            "type": "number"
+          },
+          {
+            "key": "lightning_km",
+            "type": "number"
+          },
+          {
+            "key": "storm",
+            "type": "boolean"
+          }
+        ]
+      }
+    ],
+    "widgets": [
+      {
+        "key": "view",
+        "settings": ["zone", "view", "overlay"],
+        "options": {
+          "view": ["geocolour", "truecolour", "infrared", "fog"],
+          "overlay": ["both", "rain", "lightning", "none"]
+        }
+      },
+      {
+        "key": "storm",
+        "settings": ["zone", "hours"],
+        "options": {
+          "hours": ["3", "6", "12", "24"]
+        }
+      }
+    ]
+  }
+}

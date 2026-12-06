@@ -1,0 +1,1325 @@
+{
+  "manifest_version": 1,
+  "type": "device",
+  "name": "Meteosat",
+  "description": {
+    "en": "Live Meteosat satellite view of your region, with rain, clouds and lightning around your home.",
+    "fr": "Vue satellite Meteosat en direct de votre région, avec pluie, nuages et éclairs autour de chez vous.",
+    "de": "Live-Satellitenbild von Meteosat mit Regen, Wolken und Blitzen rund um Ihr Zuhause.",
+    "es": "Vista de satélite Meteosat en directo de tu región, con lluvia, nubes y rayos alrededor de tu casa."
+  },
+  "version": "0.1.0",
+  "docker_image": "ghcr.io/william-de71/gladys-meteosat:0.1.0",
+  "gladys_version": ">=5.3.0",
+  "categories": ["environment", "security"],
+  "keywords": [
+    "eumetsat",
+    "satellite",
+    "lightning",
+    "orage",
+    "éclairs",
+    "gewitter",
+    "tormenta",
+    "nuages",
+    "radar",
+    "mtg"
+  ],
+  "cover_image": "https://raw.githubusercontent.com/William-De71/gladys-meteosat/main/cover.jpg",
+  "transports": ["cloud"],
+  "location": true,
+  "config_schema": [
+    {
+      "key": "intro",
+      "type": "section",
+      "label": {
+        "en": "Meteosat images",
+        "fr": "Images Meteosat",
+        "de": "Meteosat-Bilder",
+        "es": "Imágenes de Meteosat"
+      },
+      "description": {
+        "en": "The images come from Meteosat Third Generation, the European weather satellites of EUMETSAT, through its public EUMETView service: no account, no key. A new image every 10 minutes, lightning every 5 minutes. Meteosat sees Europe, Africa, the Middle East, the Atlantic and the east of South America. Add a zone with the “Add a zone” button, then add its device from the Discover tab. Data © EUMETSAT, free under the CC BY 4.0 licence.",
+        "fr": "Les images viennent de Meteosat Third Generation, les satellites météo européens d’EUMETSAT, par son service public EUMETView : sans compte ni clé. Une nouvelle image toutes les 10 minutes, les éclairs toutes les 5 minutes. Meteosat voit l’Europe, l’Afrique, le Moyen-Orient, l’Atlantique et l’est de l’Amérique du Sud. Ajoutez une zone avec le bouton « Ajouter une zone », puis ajoutez son appareil depuis l’onglet Découverte. Données © EUMETSAT, libres sous licence CC BY 4.0.",
+        "de": "Die Bilder stammen von Meteosat Third Generation, den europäischen Wettersatelliten von EUMETSAT, über den öffentlichen Dienst EUMETView: ohne Konto und ohne Schlüssel. Alle 10 Minuten ein neues Bild, Blitze alle 5 Minuten. Meteosat sieht Europa, Afrika, den Nahen Osten, den Atlantik und den Osten Südamerikas. Füge mit der Schaltfläche „Zone hinzufügen“ eine Zone hinzu und dann ihr Gerät im Tab Entdecken. Daten © EUMETSAT, frei unter der Lizenz CC BY 4.0.",
+        "es": "Las imágenes proceden de Meteosat Third Generation, los satélites meteorológicos europeos de EUMETSAT, a través de su servicio público EUMETView: sin cuenta ni clave. Una imagen nueva cada 10 minutos, los rayos cada 5 minutos. Meteosat ve Europa, África, Oriente Medio, el Atlántico y el este de Sudamérica. Añade una zona con el botón «Añadir una zona» y después su dispositivo desde la pestaña Descubrir. Datos © EUMETSAT, libres bajo la licencia CC BY 4.0."
+      },
+      "links": [
+        {
+          "url": "https://view.eumetsat.int/",
+          "label": {
+            "en": "EUMETView",
+            "fr": "EUMETView",
+            "de": "EUMETView",
+            "es": "EUMETView"
+          }
+        },
+        {
+          "url": "https://www.eumetsat.int/eumetsat-data-licensing",
+          "label": {
+            "en": "EUMETSAT data licensing",
+            "fr": "Licence des données EUMETSAT",
+            "de": "Datenlizenz von EUMETSAT",
+            "es": "Licencia de datos de EUMETSAT"
+          }
+        }
+      ]
+    },
+    {
+      "key": "view",
+      "type": "select",
+      "label": {
+        "en": "Camera image",
+        "fr": "Image des caméras",
+        "de": "Bild der Kameras",
+        "es": "Imagen de las cámaras"
+      },
+      "description": {
+        "en": "The look of the satellite view of the zones (the widgets can choose another one).",
+        "fr": "L’aspect de la vue satellite des zones (les widgets peuvent en choisir un autre).",
+        "de": "Das Aussehen des Satellitenbilds der Zonen (die Widgets können ein anderes wählen).",
+        "es": "El aspecto de la vista de satélite de las zonas (los widgets pueden elegir otro)."
+      },
+      "options": [
+        {
+          "value": "geocolour",
+          "label": {
+            "en": "GeoColour: natural colours by day, city lights at night",
+            "fr": "GeoColour : couleurs naturelles le jour, lumières des villes la nuit",
+            "de": "GeoColour: natürliche Farben am Tag, Lichter der Städte in der Nacht",
+            "es": "GeoColour: colores naturales de día, luces de las ciudades de noche"
+          }
+        },
+        {
+          "value": "truecolour",
+          "label": {
+            "en": "True colours (black at night)",
+            "fr": "Couleurs vraies (noir la nuit)",
+            "de": "Echtfarben (nachts schwarz)",
+            "es": "Color real (negro de noche)"
+          }
+        },
+        {
+          "value": "infrared",
+          "label": {
+            "en": "Infrared: clouds day and night",
+            "fr": "Infrarouge : nuages jour et nuit",
+            "de": "Infrarot: Wolken bei Tag und Nacht",
+            "es": "Infrarrojo: nubes de día y de noche"
+          }
+        },
+        {
+          "value": "fog",
+          "label": {
+            "en": "Fog and low clouds (night)",
+            "fr": "Brouillard et nuages bas (nuit)",
+            "de": "Nebel und tiefe Wolken (Nacht)",
+            "es": "Niebla y nubes bajas (noche)"
+          }
+        }
+      ],
+      "default": "geocolour",
+      "required": false
+    },
+    {
+      "key": "overlay",
+      "type": "select",
+      "label": {
+        "en": "Drawn on the images",
+        "fr": "Dessiné sur les images",
+        "de": "Auf den Bildern",
+        "es": "Dibujado en las imágenes"
+      },
+      "description": {
+        "en": "Rain rate in green to purple, lightning of the last 5 minutes in yellow to red.",
+        "fr": "Pluie en vert à violet, éclairs des 5 dernières minutes en jaune à rouge.",
+        "de": "Regen in Grün bis Violett, Blitze der letzten 5 Minuten in Gelb bis Rot.",
+        "es": "Lluvia de verde a violeta, rayos de los últimos 5 minutos de amarillo a rojo."
+      },
+      "options": [
+        {
+          "value": "both",
+          "label": {
+            "en": "Rain and lightning",
+            "fr": "Pluie et éclairs",
+            "de": "Regen und Blitze",
+            "es": "Lluvia y rayos"
+          }
+        },
+        {
+          "value": "rain",
+          "label": {
+            "en": "Rain only",
+            "fr": "Pluie seulement",
+            "de": "Nur Regen",
+            "es": "Solo lluvia"
+          }
+        },
+        {
+          "value": "lightning",
+          "label": {
+            "en": "Lightning only",
+            "fr": "Éclairs seulement",
+            "de": "Nur Blitze",
+            "es": "Solo rayos"
+          }
+        },
+        {
+          "value": "none",
+          "label": {
+            "en": "Nothing",
+            "fr": "Rien",
+            "de": "Nichts",
+            "es": "Nada"
+          }
+        }
+      ],
+      "default": "both",
+      "required": false
+    },
+    {
+      "key": "borders",
+      "type": "boolean",
+      "label": {
+        "en": "Coastlines and borders",
+        "fr": "Côtes et frontières",
+        "de": "Küsten und Grenzen",
+        "es": "Costas y fronteras"
+      },
+      "description": {
+        "en": "Draw them on the images to find your way (your zone is the centre of the image).",
+        "fr": "Les tracer sur les images pour vous repérer (votre zone est au centre de l’image).",
+        "de": "Sie auf den Bildern zeichnen, um sich zurechtzufinden (deine Zone ist die Bildmitte).",
+        "es": "Dibujarlas en las imágenes para orientarte (tu zona es el centro de la imagen)."
+      },
+      "default": true,
+      "required": false
+    },
+    {
+      "key": "lightning_radius",
+      "type": "select",
+      "label": {
+        "en": "Lightning circle",
+        "fr": "Cercle des éclairs",
+        "de": "Blitz-Umkreis",
+        "es": "Círculo de rayos"
+      },
+      "description": {
+        "en": "Lightning counts, and fires the scenes, within this distance of the zone point.",
+        "fr": "Les éclairs comptent, et déclenchent les scènes, à moins de cette distance du point de la zone.",
+        "de": "Blitze zählen und lösen die Szenen aus innerhalb dieser Entfernung vom Punkt der Zone.",
+        "es": "Los rayos cuentan, y disparan las escenas, a menos de esta distancia del punto de la zona."
+      },
+      "options": [
+        {
+          "value": "10",
+          "label": {
+            "en": "10 km",
+            "fr": "10 km",
+            "de": "10 km",
+            "es": "10 km"
+          }
+        },
+        {
+          "value": "25",
+          "label": {
+            "en": "25 km",
+            "fr": "25 km",
+            "de": "25 km",
+            "es": "25 km"
+          }
+        },
+        {
+          "value": "50",
+          "label": {
+            "en": "50 km",
+            "fr": "50 km",
+            "de": "50 km",
+            "es": "50 km"
+          }
+        },
+        {
+          "value": "100",
+          "label": {
+            "en": "100 km",
+            "fr": "100 km",
+            "de": "100 km",
+            "es": "100 km"
+          }
+        },
+        {
+          "value": "200",
+          "label": {
+            "en": "200 km",
+            "fr": "200 km",
+            "de": "200 km",
+            "es": "200 km"
+          }
+        }
+      ],
+      "default": "50",
+      "required": false
+    },
+    {
+      "key": "language",
+      "type": "select",
+      "label": {
+        "en": "Language of the feature names",
+        "fr": "Langue des noms de fonctionnalités",
+        "de": "Sprache der Funktionsnamen",
+        "es": "Idioma de los nombres de funciones"
+      },
+      "description": {
+        "en": "Automatic: the language of your dashboard, once a widget of the integration has been shown.",
+        "fr": "Automatique : la langue de votre tableau de bord, dès qu’un widget de l’intégration a été affiché.",
+        "de": "Automatisch: die Sprache deines Dashboards, sobald ein Widget der Integration angezeigt wurde.",
+        "es": "Automático: el idioma de tu panel, en cuanto se haya mostrado un widget de la integración."
+      },
+      "options": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Automatic",
+            "fr": "Automatique",
+            "de": "Automatisch",
+            "es": "Automático"
+          }
+        },
+        {
+          "value": "en",
+          "label": {
+            "en": "English",
+            "fr": "Anglais",
+            "de": "Englisch",
+            "es": "Inglés"
+          }
+        },
+        {
+          "value": "fr",
+          "label": {
+            "en": "French",
+            "fr": "Français",
+            "de": "Französisch",
+            "es": "Francés"
+          }
+        },
+        {
+          "value": "de",
+          "label": {
+            "en": "German",
+            "fr": "Allemand",
+            "de": "Deutsch",
+            "es": "Alemán"
+          }
+        },
+        {
+          "value": "es",
+          "label": {
+            "en": "Spanish",
+            "fr": "Espagnol",
+            "de": "Spanisch",
+            "es": "Español"
+          }
+        }
+      ],
+      "default": "auto",
+      "required": false
+    }
+  ],
+  "actions": [
+    {
+      "key": "add_zone",
+      "timeout_seconds": 20,
+      "label": {
+        "en": "Add a zone",
+        "fr": "Ajouter une zone",
+        "de": "Zone hinzufügen",
+        "es": "Añadir una zona"
+      },
+      "description": {
+        "en": "A point watched from space: your home, a holiday home, a ski resort. Choose a house or type a point.",
+        "fr": "Un point surveillé depuis l’espace : votre maison, une maison de vacances, une station de ski. Choisissez une maison ou tapez un point.",
+        "de": "Ein aus dem All beobachteter Punkt: dein Zuhause, ein Ferienhaus, ein Skigebiet. Wähle ein Haus oder gib einen Punkt ein.",
+        "es": "Un punto vigilado desde el espacio: tu casa, una casa de vacaciones, una estación de esquí. Elige una casa o escribe un punto."
+      },
+      "fields": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Name",
+            "fr": "Nom",
+            "de": "Name",
+            "es": "Nombre"
+          },
+          "description": {
+            "en": "Shown in the device name, the widgets and the scenes (40 characters at most).",
+            "fr": "Affiché dans le nom de l’appareil, les widgets et les scènes (40 caractères au plus).",
+            "de": "Erscheint im Gerätenamen, in den Widgets und in den Szenen (höchstens 40 Zeichen).",
+            "es": "Aparece en el nombre del dispositivo, los widgets y las escenas (40 caracteres como máximo)."
+          },
+          "placeholder": {
+            "en": "Home",
+            "fr": "Maison",
+            "de": "Zuhause",
+            "es": "Casa"
+          },
+          "required": true
+        },
+        {
+          "key": "house",
+          "type": "select",
+          "source": "houses",
+          "label": {
+            "en": "House",
+            "fr": "Maison",
+            "de": "Haus",
+            "es": "Casa"
+          },
+          "description": {
+            "en": "Centre the zone on a house of Gladys (its location is set in Settings → Houses).",
+            "fr": "Centrer la zone sur une maison de Gladys (son emplacement se règle dans Paramètres → Maisons).",
+            "de": "Die Zone auf ein Haus von Gladys zentrieren (sein Standort wird unter Einstellungen → Häuser festgelegt).",
+            "es": "Centrar la zona en una casa de Gladys (su ubicación se define en Ajustes → Casas)."
+          },
+          "required": false
+        },
+        {
+          "key": "point",
+          "type": "string",
+          "label": {
+            "en": "Point (latitude, longitude)",
+            "fr": "Point (latitude, longitude)",
+            "de": "Punkt (Breite, Länge)",
+            "es": "Punto (latitud, longitud)"
+          },
+          "description": {
+            "en": "Instead of a house: the point as map applications copy it (right click on Google Maps or OpenStreetMap). It wins over the house.",
+            "fr": "À la place d’une maison : le point tel que les applications de cartes le copient (clic droit sur Google Maps ou OpenStreetMap). Il l’emporte sur la maison.",
+            "de": "Statt eines Hauses: der Punkt, wie Kartenanwendungen ihn kopieren (Rechtsklick in Google Maps oder OpenStreetMap). Er hat Vorrang vor dem Haus.",
+            "es": "En lugar de una casa: el punto tal como lo copian las aplicaciones de mapas (clic derecho en Google Maps u OpenStreetMap). Tiene prioridad sobre la casa."
+          },
+          "placeholder": {
+            "en": "48.8566, 2.3522",
+            "fr": "48.8566, 2.3522",
+            "de": "48.8566, 2.3522",
+            "es": "48.8566, 2.3522"
+          },
+          "required": false
+        },
+        {
+          "key": "size",
+          "type": "select",
+          "label": {
+            "en": "Width of the view",
+            "fr": "Largeur de la vue",
+            "de": "Breite des Ausschnitts",
+            "es": "Anchura de la vista"
+          },
+          "description": {
+            "en": "Width of the satellite view around the point. Rain, clouds and lightning are always read at the point.",
+            "fr": "Largeur de la vue satellite autour du point. La pluie, les nuages et les éclairs sont toujours lus au point.",
+            "de": "Breite des Satellitenbilds um den Punkt. Regen, Wolken und Blitze werden immer am Punkt gelesen.",
+            "es": "Anchura de la vista de satélite alrededor del punto. La lluvia, las nubes y los rayos se leen siempre en el punto."
+          },
+          "options": [
+            {
+              "value": "100",
+              "label": {
+                "en": "100 km (around the town)",
+                "fr": "100 km (autour de la ville)",
+                "de": "100 km (rund um die Stadt)",
+                "es": "100 km (alrededor de la ciudad)"
+              }
+            },
+            {
+              "value": "250",
+              "label": {
+                "en": "250 km",
+                "fr": "250 km",
+                "de": "250 km",
+                "es": "250 km"
+              }
+            },
+            {
+              "value": "500",
+              "label": {
+                "en": "500 km (the region)",
+                "fr": "500 km (la région)",
+                "de": "500 km (die Region)",
+                "es": "500 km (la región)"
+              }
+            },
+            {
+              "value": "1000",
+              "label": {
+                "en": "1 000 km (the country)",
+                "fr": "1 000 km (le pays)",
+                "de": "1 000 km (das Land)",
+                "es": "1 000 km (el país)"
+              }
+            },
+            {
+              "value": "2000",
+              "label": {
+                "en": "2 000 km (a continent)",
+                "fr": "2 000 km (un continent)",
+                "de": "2 000 km (ein Kontinent)",
+                "es": "2 000 km (un continente)"
+              }
+            }
+          ],
+          "default": "500",
+          "required": false
+        }
+      ]
+    },
+    {
+      "key": "edit_zone",
+      "timeout_seconds": 20,
+      "label": {
+        "en": "Edit a zone",
+        "fr": "Modifier une zone",
+        "de": "Zone bearbeiten",
+        "es": "Editar una zona"
+      },
+      "description": {
+        "en": "Empty fields keep their value. A new point starts the readings again.",
+        "fr": "Les champs vides gardent leur valeur. Un nouveau point fait repartir les relevés de zéro.",
+        "de": "Leere Felder behalten ihren Wert. Ein neuer Punkt startet die Messwerte neu.",
+        "es": "Los campos vacíos conservan su valor. Un punto nuevo reinicia las lecturas."
+      },
+      "fields": [
+        {
+          "key": "zone",
+          "type": "string",
+          "label": {
+            "en": "Zone",
+            "fr": "Zone",
+            "de": "Zone",
+            "es": "Zona"
+          },
+          "description": {
+            "en": "Its number in “List the zones”, or its name.",
+            "fr": "Son numéro dans « Lister les zones », ou son nom.",
+            "de": "Ihre Nummer in „Zonen auflisten“ oder ihr Name.",
+            "es": "Su número en «Listar las zonas», o su nombre."
+          },
+          "placeholder": {
+            "en": "1",
+            "fr": "1",
+            "de": "1",
+            "es": "1"
+          },
+          "required": true
+        },
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Name",
+            "fr": "Nom",
+            "de": "Name",
+            "es": "Nombre"
+          },
+          "description": {
+            "en": "Shown in the device name, the widgets and the scenes (40 characters at most).",
+            "fr": "Affiché dans le nom de l’appareil, les widgets et les scènes (40 caractères au plus).",
+            "de": "Erscheint im Gerätenamen, in den Widgets und in den Szenen (höchstens 40 Zeichen).",
+            "es": "Aparece en el nombre del dispositivo, los widgets y las escenas (40 caracteres como máximo)."
+          },
+          "placeholder": {
+            "en": "Home",
+            "fr": "Maison",
+            "de": "Zuhause",
+            "es": "Casa"
+          },
+          "required": false
+        },
+        {
+          "key": "house",
+          "type": "select",
+          "source": "houses",
+          "label": {
+            "en": "House",
+            "fr": "Maison",
+            "de": "Haus",
+            "es": "Casa"
+          },
+          "description": {
+            "en": "Centre the zone on a house of Gladys (its location is set in Settings → Houses).",
+            "fr": "Centrer la zone sur une maison de Gladys (son emplacement se règle dans Paramètres → Maisons).",
+            "de": "Die Zone auf ein Haus von Gladys zentrieren (sein Standort wird unter Einstellungen → Häuser festgelegt).",
+            "es": "Centrar la zona en una casa de Gladys (su ubicación se define en Ajustes → Casas)."
+          },
+          "required": false
+        },
+        {
+          "key": "point",
+          "type": "string",
+          "label": {
+            "en": "Point (latitude, longitude)",
+            "fr": "Point (latitude, longitude)",
+            "de": "Punkt (Breite, Länge)",
+            "es": "Punto (latitud, longitud)"
+          },
+          "description": {
+            "en": "Instead of a house: the point as map applications copy it (right click on Google Maps or OpenStreetMap). It wins over the house.",
+            "fr": "À la place d’une maison : le point tel que les applications de cartes le copient (clic droit sur Google Maps ou OpenStreetMap). Il l’emporte sur la maison.",
+            "de": "Statt eines Hauses: der Punkt, wie Kartenanwendungen ihn kopieren (Rechtsklick in Google Maps oder OpenStreetMap). Er hat Vorrang vor dem Haus.",
+            "es": "En lugar de una casa: el punto tal como lo copian las aplicaciones de mapas (clic derecho en Google Maps u OpenStreetMap). Tiene prioridad sobre la casa."
+          },
+          "placeholder": {
+            "en": "48.8566, 2.3522",
+            "fr": "48.8566, 2.3522",
+            "de": "48.8566, 2.3522",
+            "es": "48.8566, 2.3522"
+          },
+          "required": false
+        },
+        {
+          "key": "size",
+          "type": "select",
+          "label": {
+            "en": "Width of the view",
+            "fr": "Largeur de la vue",
+            "de": "Breite des Ausschnitts",
+            "es": "Anchura de la vista"
+          },
+          "options": [
+            {
+              "value": "keep",
+              "label": {
+                "en": "Unchanged",
+                "fr": "Inchangée",
+                "de": "Unverändert",
+                "es": "Sin cambios"
+              }
+            },
+            {
+              "value": "100",
+              "label": {
+                "en": "100 km (around the town)",
+                "fr": "100 km (autour de la ville)",
+                "de": "100 km (rund um die Stadt)",
+                "es": "100 km (alrededor de la ciudad)"
+              }
+            },
+            {
+              "value": "250",
+              "label": {
+                "en": "250 km",
+                "fr": "250 km",
+                "de": "250 km",
+                "es": "250 km"
+              }
+            },
+            {
+              "value": "500",
+              "label": {
+                "en": "500 km (the region)",
+                "fr": "500 km (la région)",
+                "de": "500 km (die Region)",
+                "es": "500 km (la región)"
+              }
+            },
+            {
+              "value": "1000",
+              "label": {
+                "en": "1 000 km (the country)",
+                "fr": "1 000 km (le pays)",
+                "de": "1 000 km (das Land)",
+                "es": "1 000 km (el país)"
+              }
+            },
+            {
+              "value": "2000",
+              "label": {
+                "en": "2 000 km (a continent)",
+                "fr": "2 000 km (un continent)",
+                "de": "2 000 km (ein Kontinent)",
+                "es": "2 000 km (un continente)"
+              }
+            }
+          ],
+          "default": "keep",
+          "required": false
+        }
+      ]
+    },
+    {
+      "key": "remove_zone",
+      "timeout_seconds": 15,
+      "label": {
+        "en": "Remove a zone",
+        "fr": "Retirer une zone",
+        "de": "Zone entfernen",
+        "es": "Quitar una zona"
+      },
+      "description": {
+        "en": "Stops watching a zone. Its device stays in Gladys until you delete it.",
+        "fr": "Arrête de surveiller une zone. Son appareil reste dans Gladys jusqu’à ce que vous le supprimiez.",
+        "de": "Beendet die Beobachtung einer Zone. Ihr Gerät bleibt in Gladys, bis du es löschst.",
+        "es": "Deja de vigilar una zona. Su dispositivo sigue en Gladys hasta que lo borres."
+      },
+      "fields": [
+        {
+          "key": "zone",
+          "type": "string",
+          "label": {
+            "en": "Zone",
+            "fr": "Zone",
+            "de": "Zone",
+            "es": "Zona"
+          },
+          "description": {
+            "en": "Its number in “List the zones”, or its name.",
+            "fr": "Son numéro dans « Lister les zones », ou son nom.",
+            "de": "Ihre Nummer in „Zonen auflisten“ oder ihr Name.",
+            "es": "Su número en «Listar las zonas», o su nombre."
+          },
+          "placeholder": {
+            "en": "1",
+            "fr": "1",
+            "de": "1",
+            "es": "1"
+          },
+          "required": true
+        }
+      ]
+    },
+    {
+      "key": "list_zones",
+      "timeout_seconds": 10,
+      "label": {
+        "en": "List the zones",
+        "fr": "Lister les zones",
+        "de": "Zonen auflisten",
+        "es": "Listar las zonas"
+      },
+      "description": {
+        "en": "Shows every zone, numbered, with its last readings.",
+        "fr": "Affiche chaque zone, numérotée, avec ses derniers relevés.",
+        "de": "Zeigt jede Zone nummeriert mit ihren letzten Messwerten.",
+        "es": "Muestra cada zona, numerada, con sus últimas lecturas."
+      }
+    },
+    {
+      "key": "test_connection",
+      "timeout_seconds": 30,
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "description": {
+        "en": "Asks EUMETView for the time of its newest image, then reads every zone again.",
+        "fr": "Demande à EUMETView l’heure de sa plus récente image, puis relit chaque zone.",
+        "de": "Fragt EUMETView nach der Zeit seines neuesten Bildes und liest dann jede Zone neu.",
+        "es": "Pide a EUMETView la hora de su imagen más reciente y vuelve a leer cada zona."
+      }
+    }
+  ],
+  "scene_triggers": [
+    {
+      "key": "lightning_nearby",
+      "label": {
+        "en": "Lightning nearby",
+        "fr": "Éclairs à proximité",
+        "de": "Blitze in der Nähe",
+        "es": "Rayos cerca"
+      },
+      "description": {
+        "en": "The Lightning Imager of Meteosat saw lightning in the circle of the zone, after at least 30 minutes without.",
+        "fr": "Le Lightning Imager de Meteosat a vu des éclairs dans le cercle de la zone, après au moins 30 minutes sans.",
+        "de": "Der Lightning Imager von Meteosat hat Blitze im Umkreis der Zone gesehen, nach mindestens 30 Minuten ohne.",
+        "es": "El Lightning Imager de Meteosat ha visto rayos en el círculo de la zona, tras al menos 30 minutos sin ellos."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Zone",
+            "fr": "Zone",
+            "de": "Zone",
+            "es": "Zona"
+          },
+          "required": false
+        }
+      ],
+      "variables": [
+        {
+          "key": "zone",
+          "type": "string",
+          "label": {
+            "en": "Zone name",
+            "fr": "Nom de la zone",
+            "de": "Name der Zone",
+            "es": "Nombre de la zona"
+          }
+        },
+        {
+          "key": "distance_km",
+          "type": "number",
+          "label": {
+            "en": "Distance of the nearest lightning (km)",
+            "fr": "Distance de l’éclair le plus proche (km)",
+            "de": "Entfernung des nächsten Blitzes (km)",
+            "es": "Distancia del rayo más cercano (km)"
+          }
+        },
+        {
+          "key": "flashes",
+          "type": "number",
+          "label": {
+            "en": "Flashes in 5 minutes (estimate)",
+            "fr": "Éclairs en 5 minutes (estimation)",
+            "de": "Blitze in 5 Minuten (Schätzung)",
+            "es": "Rayos en 5 minutos (estimación)"
+          }
+        },
+        {
+          "key": "radius_km",
+          "type": "number",
+          "label": {
+            "en": "Circle (km)",
+            "fr": "Cercle (km)",
+            "de": "Umkreis (km)",
+            "es": "Círculo (km)"
+          }
+        },
+        {
+          "key": "time",
+          "type": "string",
+          "label": {
+            "en": "Time (UTC)",
+            "fr": "Heure (UTC)",
+            "de": "Zeit (UTC)",
+            "es": "Hora (UTC)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "storm_over",
+      "label": {
+        "en": "Storm over",
+        "fr": "Orage terminé",
+        "de": "Gewitter vorbei",
+        "es": "Tormenta terminada"
+      },
+      "description": {
+        "en": "No lightning in the circle of the zone for 30 minutes after a storm.",
+        "fr": "Plus d’éclair dans le cercle de la zone depuis 30 minutes après un orage.",
+        "de": "Seit 30 Minuten nach einem Gewitter kein Blitz mehr im Umkreis der Zone.",
+        "es": "Ningún rayo en el círculo de la zona desde hace 30 minutos tras una tormenta."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Zone",
+            "fr": "Zone",
+            "de": "Zone",
+            "es": "Zona"
+          },
+          "required": false
+        }
+      ],
+      "variables": [
+        {
+          "key": "zone",
+          "type": "string",
+          "label": {
+            "en": "Zone name",
+            "fr": "Nom de la zone",
+            "de": "Name der Zone",
+            "es": "Nombre de la zona"
+          }
+        },
+        {
+          "key": "duration_minutes",
+          "type": "number",
+          "label": {
+            "en": "Duration of the storm (min)",
+            "fr": "Durée de l’orage (min)",
+            "de": "Dauer des Gewitters (min)",
+            "es": "Duración de la tormenta (min)"
+          }
+        },
+        {
+          "key": "closest_km",
+          "type": "number",
+          "label": {
+            "en": "Closest lightning (km)",
+            "fr": "Éclair le plus proche (km)",
+            "de": "Nächster Blitz (km)",
+            "es": "Rayo más cercano (km)"
+          }
+        },
+        {
+          "key": "radius_km",
+          "type": "number",
+          "label": {
+            "en": "Circle (km)",
+            "fr": "Cercle (km)",
+            "de": "Umkreis (km)",
+            "es": "Círculo (km)"
+          }
+        },
+        {
+          "key": "last_lightning",
+          "type": "string",
+          "label": {
+            "en": "Last lightning (UTC)",
+            "fr": "Dernier éclair (UTC)",
+            "de": "Letzter Blitz (UTC)",
+            "es": "Último rayo (UTC)"
+          }
+        }
+      ]
+    }
+  ],
+  "scene_actions": [
+    {
+      "key": "take_image",
+      "label": {
+        "en": "Take a satellite image",
+        "fr": "Prendre une image satellite",
+        "de": "Satellitenbild aufnehmen",
+        "es": "Tomar una imagen de satélite"
+      },
+      "description": {
+        "en": "Puts the newest Meteosat image of the zone on its camera now, in the chosen look, and gives its last readings.",
+        "fr": "Met maintenant la plus récente image Meteosat de la zone sur sa caméra, dans l’aspect choisi, et donne ses derniers relevés.",
+        "de": "Legt jetzt das neueste Meteosat-Bild der Zone in der gewählten Ansicht auf ihre Kamera und liefert ihre letzten Messwerte.",
+        "es": "Pone ahora la imagen más reciente de Meteosat de la zona en su cámara, con el aspecto elegido, y da sus últimas lecturas."
+      },
+      "timeout_seconds": 60,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Zone",
+            "fr": "Zone",
+            "de": "Zone",
+            "es": "Zona"
+          },
+          "required": true
+        },
+        {
+          "key": "view",
+          "type": "select",
+          "label": {
+            "en": "Image",
+            "fr": "Image",
+            "de": "Bild",
+            "es": "Imagen"
+          },
+          "options": [
+            {
+              "value": "geocolour",
+              "label": {
+                "en": "GeoColour: natural colours by day, city lights at night",
+                "fr": "GeoColour : couleurs naturelles le jour, lumières des villes la nuit",
+                "de": "GeoColour: natürliche Farben am Tag, Lichter der Städte in der Nacht",
+                "es": "GeoColour: colores naturales de día, luces de las ciudades de noche"
+              }
+            },
+            {
+              "value": "truecolour",
+              "label": {
+                "en": "True colours (black at night)",
+                "fr": "Couleurs vraies (noir la nuit)",
+                "de": "Echtfarben (nachts schwarz)",
+                "es": "Color real (negro de noche)"
+              }
+            },
+            {
+              "value": "infrared",
+              "label": {
+                "en": "Infrared: clouds day and night",
+                "fr": "Infrarouge : nuages jour et nuit",
+                "de": "Infrarot: Wolken bei Tag und Nacht",
+                "es": "Infrarrojo: nubes de día y de noche"
+              }
+            },
+            {
+              "value": "fog",
+              "label": {
+                "en": "Fog and low clouds (night)",
+                "fr": "Brouillard et nuages bas (nuit)",
+                "de": "Nebel und tiefe Wolken (Nacht)",
+                "es": "Niebla y nubes bajas (noche)"
+              }
+            }
+          ],
+          "required": false,
+          "description": {
+            "en": "Empty: as in the configuration.",
+            "fr": "Vide : comme dans la configuration.",
+            "de": "Leer: wie in der Konfiguration.",
+            "es": "Vacío: como en la configuración."
+          }
+        },
+        {
+          "key": "overlay",
+          "type": "select",
+          "label": {
+            "en": "Drawn on it",
+            "fr": "Dessiné dessus",
+            "de": "Darauf gezeichnet",
+            "es": "Dibujado encima"
+          },
+          "options": [
+            {
+              "value": "both",
+              "label": {
+                "en": "Rain and lightning",
+                "fr": "Pluie et éclairs",
+                "de": "Regen und Blitze",
+                "es": "Lluvia y rayos"
+              }
+            },
+            {
+              "value": "rain",
+              "label": {
+                "en": "Rain only",
+                "fr": "Pluie seulement",
+                "de": "Nur Regen",
+                "es": "Solo lluvia"
+              }
+            },
+            {
+              "value": "lightning",
+              "label": {
+                "en": "Lightning only",
+                "fr": "Éclairs seulement",
+                "de": "Nur Blitze",
+                "es": "Solo rayos"
+              }
+            },
+            {
+              "value": "none",
+              "label": {
+                "en": "Nothing",
+                "fr": "Rien",
+                "de": "Nichts",
+                "es": "Nada"
+              }
+            }
+          ],
+          "required": false,
+          "description": {
+            "en": "Empty: as in the configuration.",
+            "fr": "Vide : comme dans la configuration.",
+            "de": "Leer: wie in der Konfiguration.",
+            "es": "Vacío: como en la configuración."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "key": "image_time",
+          "type": "string",
+          "label": {
+            "en": "Time of the image (UTC)",
+            "fr": "Heure de l’image (UTC)",
+            "de": "Zeit des Bildes (UTC)",
+            "es": "Hora de la imagen (UTC)"
+          }
+        },
+        {
+          "key": "rain_rate",
+          "type": "number",
+          "label": {
+            "en": "Rain (mm/h)",
+            "fr": "Pluie (mm/h)",
+            "de": "Regen (mm/h)",
+            "es": "Lluvia (mm/h)"
+          }
+        },
+        {
+          "key": "cloud_cover",
+          "type": "number",
+          "label": {
+            "en": "Clouds within 15 km (%)",
+            "fr": "Nuages à 15 km (%)",
+            "de": "Wolken im 15-km-Umkreis (%)",
+            "es": "Nubes a 15 km (%)"
+          }
+        },
+        {
+          "key": "lightning_flashes",
+          "type": "number",
+          "label": {
+            "en": "Flashes in 5 minutes",
+            "fr": "Éclairs en 5 minutes",
+            "de": "Blitze in 5 Minuten",
+            "es": "Rayos en 5 minutos"
+          }
+        },
+        {
+          "key": "lightning_km",
+          "type": "number",
+          "label": {
+            "en": "Nearest lightning (km)",
+            "fr": "Éclair le plus proche (km)",
+            "de": "Nächster Blitz (km)",
+            "es": "Rayo más cercano (km)"
+          }
+        },
+        {
+          "key": "storm",
+          "type": "boolean",
+          "label": {
+            "en": "Storm going on",
+            "fr": "Orage en cours",
+            "de": "Gewitter im Gange",
+            "es": "Tormenta en curso"
+          }
+        }
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "key": "view",
+      "label": {
+        "en": "Satellite view",
+        "fr": "Vue satellite",
+        "de": "Satellitenbild",
+        "es": "Vista de satélite"
+      },
+      "description": {
+        "en": "The live Meteosat image around a zone, with its rain, clouds and lightning.",
+        "fr": "L’image Meteosat en direct autour d’une zone, avec sa pluie, ses nuages et ses éclairs.",
+        "de": "Das Live-Bild von Meteosat rund um eine Zone, mit Regen, Wolken und Blitzen.",
+        "es": "La imagen de Meteosat en directo alrededor de una zona, con su lluvia, nubes y rayos."
+      },
+      "icon": "globe",
+      "settings": [
+        {
+          "key": "zone",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Zone",
+            "fr": "Zone",
+            "de": "Zone",
+            "es": "Zona"
+          },
+          "required": false,
+          "description": {
+            "en": "A zone device of the integration. Empty: the first zone.",
+            "fr": "Un appareil zone de l’intégration. Vide : la première zone.",
+            "de": "Ein Zonen-Gerät der Integration. Leer: die erste Zone.",
+            "es": "Un dispositivo de zona de la integración. Vacío: la primera zona."
+          }
+        },
+        {
+          "key": "view",
+          "type": "select",
+          "label": {
+            "en": "Image",
+            "fr": "Image",
+            "de": "Bild",
+            "es": "Imagen"
+          },
+          "options": [
+            {
+              "value": "geocolour",
+              "label": {
+                "en": "GeoColour: natural colours by day, city lights at night",
+                "fr": "GeoColour : couleurs naturelles le jour, lumières des villes la nuit",
+                "de": "GeoColour: natürliche Farben am Tag, Lichter der Städte in der Nacht",
+                "es": "GeoColour: colores naturales de día, luces de las ciudades de noche"
+              }
+            },
+            {
+              "value": "truecolour",
+              "label": {
+                "en": "True colours (black at night)",
+                "fr": "Couleurs vraies (noir la nuit)",
+                "de": "Echtfarben (nachts schwarz)",
+                "es": "Color real (negro de noche)"
+              }
+            },
+            {
+              "value": "infrared",
+              "label": {
+                "en": "Infrared: clouds day and night",
+                "fr": "Infrarouge : nuages jour et nuit",
+                "de": "Infrarot: Wolken bei Tag und Nacht",
+                "es": "Infrarrojo: nubes de día y de noche"
+              }
+            },
+            {
+              "value": "fog",
+              "label": {
+                "en": "Fog and low clouds (night)",
+                "fr": "Brouillard et nuages bas (nuit)",
+                "de": "Nebel und tiefe Wolken (Nacht)",
+                "es": "Niebla y nubes bajas (noche)"
+              }
+            }
+          ],
+          "required": false,
+          "description": {
+            "en": "Empty: as in the configuration.",
+            "fr": "Vide : comme dans la configuration.",
+            "de": "Leer: wie in der Konfiguration.",
+            "es": "Vacío: como en la configuración."
+          }
+        },
+        {
+          "key": "overlay",
+          "type": "select",
+          "label": {
+            "en": "Drawn on it",
+            "fr": "Dessiné dessus",
+            "de": "Darauf gezeichnet",
+            "es": "Dibujado encima"
+          },
+          "options": [
+            {
+              "value": "both",
+              "label": {
+                "en": "Rain and lightning",
+                "fr": "Pluie et éclairs",
+                "de": "Regen und Blitze",
+                "es": "Lluvia y rayos"
+              }
+            },
+            {
+              "value": "rain",
+              "label": {
+                "en": "Rain only",
+                "fr": "Pluie seulement",
+                "de": "Nur Regen",
+                "es": "Solo lluvia"
+              }
+            },
+            {
+              "value": "lightning",
+              "label": {
+                "en": "Lightning only",
+                "fr": "Éclairs seulement",
+                "de": "Nur Blitze",
+                "es": "Solo rayos"
+              }
+            },
+            {
+              "value": "none",
+              "label": {
+                "en": "Nothing",
+                "fr": "Rien",
+                "de": "Nichts",
+                "es": "Nada"
+              }
+            }
+          ],
+          "required": false,
+          "description": {
+            "en": "Empty: as in the configuration.",
+            "fr": "Vide : comme dans la configuration.",
+            "de": "Leer: wie in der Konfiguration.",
+            "es": "Vacío: como en la configuración."
+          }
+        }
+      ]
+    },
+    {
+      "key": "storm",
+      "label": {
+        "en": "Storm watch",
+        "fr": "Veille orage",
+        "de": "Gewitterwache",
+        "es": "Vigilancia de tormentas"
+      },
+      "description": {
+        "en": "Lightning around a zone, the nearest one, the rain and the last hours.",
+        "fr": "Les éclairs autour d’une zone, le plus proche, la pluie et les dernières heures.",
+        "de": "Blitze rund um eine Zone, der nächste, der Regen und die letzten Stunden.",
+        "es": "Los rayos alrededor de una zona, el más cercano, la lluvia y las últimas horas."
+      },
+      "icon": "zap",
+      "settings": [
+        {
+          "key": "zone",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Zone",
+            "fr": "Zone",
+            "de": "Zone",
+            "es": "Zona"
+          },
+          "required": false,
+          "description": {
+            "en": "A zone device of the integration. Empty: the first zone.",
+            "fr": "Un appareil zone de l’intégration. Vide : la première zone.",
+            "de": "Ein Zonen-Gerät der Integration. Leer: die erste Zone.",
+            "es": "Un dispositivo de zona de la integración. Vacío: la primera zona."
+          }
+        },
+        {
+          "key": "hours",
+          "type": "select",
+          "label": {
+            "en": "Chart period",
+            "fr": "Période du graphique",
+            "de": "Zeitraum der Grafik",
+            "es": "Periodo del gráfico"
+          },
+          "options": [
+            {
+              "value": "3",
+              "label": {
+                "en": "3 hours",
+                "fr": "3 heures",
+                "de": "3 Stunden",
+                "es": "3 horas"
+              }
+            },
+            {
+              "value": "6",
+              "label": {
+                "en": "6 hours",
+                "fr": "6 heures",
+                "de": "6 Stunden",
+                "es": "6 horas"
+              }
+            },
+            {
+              "value": "12",
+              "label": {
+                "en": "12 hours",
+                "fr": "12 heures",
+                "de": "12 Stunden",
+                "es": "12 horas"
+              }
+            },
+            {
+              "value": "24",
+              "label": {
+                "en": "24 hours",
+                "fr": "24 heures",
+                "de": "24 Stunden",
+                "es": "24 horas"
+              }
+            }
+          ],
+          "default": "6",
+          "required": false
+        }
+      ]
+    }
+  ]
+}

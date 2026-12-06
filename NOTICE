@@ -1,0 +1,20 @@
+Gladys Meteosat integration
+Copyright 2026 William Deren
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The images and the readings come from the Meteosat weather satellites of
+EUMETSAT (Meteosat Third Generation: Flexible Combined Imager and Lightning
+Imager; Meteosat Second Generation: cloud mask), the H SAF precipitation
+product H40B and the Natural Earth coastlines and borders (public domain),
+read through the public EUMETView service (https://view.eumetsat.int/).
+EUMETSAT data are made available under the Creative Commons Attribution 4.0
+licence (CC BY 4.0, EUMETSAT data policy); the widgets, the documentation and
+the README carry the credit "Contains modified EUMETSAT Meteosat data [year]",
+and "NASA" for the GeoColour images (their night background is NASA Black
+Marble).
+
+This product includes pngjs (MIT licence, https://github.com/pngjs/pngjs).
+
+This community integration is not affiliated with, endorsed or sponsored by
+EUMETSAT, the H SAF consortium or NASA.
